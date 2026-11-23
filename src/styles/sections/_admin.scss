@@ -255,6 +255,20 @@
     }
   }
 
+  &__private {
+    @include flex(column, stretch, flex-start, 1rem);
+    margin: 0;
+    padding: 1rem;
+    border: 1px dashed $copper;
+    border-radius: 0.8rem;
+
+    legend {
+      padding: 0 0.4rem;
+      font-weight: 700;
+      color: $copper-deep;
+    }
+  }
+
   &__checks {
     @include flex(row, center, flex-start, 1.4rem);
     flex-wrap: wrap;

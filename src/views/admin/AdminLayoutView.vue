@@ -19,6 +19,9 @@ const logout = () => {
         <RouterLink to="/admin/productos">Productos</RouterLink>
         <RouterLink to="/admin/pedidos">Pedidos</RouterLink>
         <RouterLink to="/admin/banners">Banners</RouterLink>
+        <RouterLink to="/admin/ofertas">Ofertas</RouterLink>
+        <RouterLink to="/admin/resenas">Reseñas</RouterLink>
+        <RouterLink to="/admin/equipo">Equipo</RouterLink>
         <RouterLink to="/" target="_blank">Ver tienda</RouterLink>
       </nav>
       <button type="button" class="admin__logout" @click="logout">Salir</button>

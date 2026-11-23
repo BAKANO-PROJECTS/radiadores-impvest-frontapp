@@ -33,4 +33,6 @@ Verificación: `pnpm build` + navegador a 390 / 768 / 1440 px.
   `public/products/<CODE>.webp` y `-sm.webp`.
 - SEO: `useSeo` pone título, canonical, OG y JSON-LD (`AutoPartsStore`, `Product`). Sitemap: el back lo genera y
   `vercel.json` reescribe `/sitemap.xml`. Pendiente para máximo SEO: prerender de `/producto/:slug`.
-- Admin en `/admin` (login con la cuenta del `.env` del back): productos con subida a Cloudinary y pedidos.
+- Admin en `/admin` (login con la cuenta del `.env` del back): productos, pedidos, banners, ofertas, reseñas y equipo.
+- Plataforma interna en `/interno` (cuentas `staff` creadas en Admin → Equipo): buscador con medidas y fotos privadas.
+  Mismo login `/admin/login`; una cuenta `staff` cae directo en `/interno`.

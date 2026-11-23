@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import BannerCarousel from '@/components/home/BannerCarousel.vue'
 import { HERO } from '@/config/site'
 import { useHeroTimeline } from '@/composables/useHeroTimeline'
 
@@ -30,6 +31,7 @@ const rail = ['Armado', 'Abierto', 'Productos']
 
       <div class="hero__copy">
         <div class="hero__beat" data-beat="0">
+          <BannerCarousel inline />
           <p class="hero__kicker">{{ HERO.kicker }}</p>
           <h1 class="sr-only">Radiadores Impvest: radiadores, intercoolers y repuestos automotrices en Ecuador</h1>
           <span class="hero__hint"><span class="hero__hint-line" aria-hidden="true" />{{ HERO.hint }}</span>

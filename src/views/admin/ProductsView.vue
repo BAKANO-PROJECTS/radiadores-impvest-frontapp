@@ -60,7 +60,7 @@ onMounted(load)
         {{ p.isActive ? 'En línea' : 'Oculto' }}
       </button>
       <button type="button" class="a-badge" :class="p.featured ? 'a-badge--warn' : ''" @click="toggle(p, 'featured')">
-        {{ p.featured ? 'Destacado' : 'Normal' }}
+        {{ p.featured ? 'Más vendido' : 'Normal' }}
       </button>
       <div class="a-row__actions">
         <RouterLink :to="`/admin/productos/${p.id}`" class="a-btn a-btn--ghost">Editar</RouterLink>

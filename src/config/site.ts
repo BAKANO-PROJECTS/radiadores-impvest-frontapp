@@ -17,6 +17,9 @@ export const BUSINESS = {
   facebook: 'https://www.facebook.com/impvestradiadores/',
   tiktok: 'https://www.tiktok.com/@radiadores_impvest',
   claim: 'Más que radiadores, somos el impulso que mantiene a Ecuador en movimiento.',
+  // Frase de "Nosotros" (pedido del cliente, 13 nov).
+  quote: 'Detrás de una tienda de radiadores, nuestra pasión y propósito es servir y encontrar soluciones para cada persona que nos necesita.',
+  quoteAuthor: 'Carlos Moore',
   mission:
     'En Impvest ofrecemos autopartes de alta calidad, con amplio stock inmediato y confianza garantizada para tu vehículo o camión.',
   vision:
@@ -72,12 +75,12 @@ export const categoryLabel = (id: string) => CATEGORIES.find((c) => c.id === id)
 // Sección "Productos" del inicio: 7 líneas, cada una abre la tienda filtrada.
 export const PRODUCT_LINES: { category: Category; title: string; text: string; img: string }[] = [
   { category: 'radiador', title: 'Radiadores', text: 'Autos, SUV, vans, buses, camiones y maquinaria pesada.', img: '/products/RD-KW-008-sm.webp' },
-  { category: 'intercooler', title: 'Intercoolers', text: 'Para motores turbo diésel y gasolina.', img: '/img/scenes/copper.webp' },
-  { category: 'tanque', title: 'Tanques de radiador', text: 'Originales de alta resistencia. Nuestra especialidad desde 1994.', img: '/img/hero/tank-right.webp' },
-  { category: 'accesorio', title: 'Accesorios y herramientas', text: 'Tapas, conexiones y todo para el taller.', img: '/img/scenes/exploded.webp' },
-  { category: 'refrigerante', title: 'Refrigerantes', text: 'Líquidos para proteger tu motor todo el año.', img: '/img/scenes/fins.webp' },
-  { category: 'inyeccion', title: 'Insumos de inyección electrónica', text: 'Limpieza y mantenimiento de inyectores.', img: '/img/scenes/assembled.webp' },
-  { category: 'calefaccion', title: 'Calefacción', text: 'Radiadores de calefacción para cabina.', img: '/img/hero/radiator-full.webp' },
+  { category: 'intercooler', title: 'Intercoolers', text: 'Para motores turbo diésel y gasolina.', img: '/img/lines/intercooler.webp' },
+  { category: 'tanque', title: 'Tanques de radiador', text: 'Originales de alta resistencia. Nuestra especialidad desde 1994.', img: '/img/lines/tanque.webp' },
+  { category: 'accesorio', title: 'Accesorios y herramientas', text: 'Tapas, herramientas y todo para tu taller automotriz.', img: '/img/lines/accesorios.webp' },
+  { category: 'refrigerante', title: 'Refrigerantes', text: 'Anticongelante de alta calidad para proteger tu motor.', img: '/img/lines/refrigerante.webp' },
+  { category: 'inyeccion', title: 'Insumos de inyección electrónica', text: 'Limpieza, accesorios y mantenimiento de inyectores.', img: '/img/lines/inyeccion.webp' },
+  { category: 'calefaccion', title: 'Radiadores de calefacción', text: 'Calefacción para cabina.', img: '/img/lines/calefaccion.webp' },
 ]
 
 export const PROMISES = [
@@ -119,9 +122,6 @@ export const WHY_US = {
     { icon: 'fa-truck-fast', text: 'Compras 100% seguras con envíos a todos los rincones de nuestro país.' },
   ],
 }
-
-// Reseñas reales de Google (una por sucursal). Pendientes de que el cliente las mande; vacío = la sección no las muestra.
-export const REVIEWS: { author: string; branch: string; stars: number; text: string }[] = []
 
 export const NAV = [
   { href: '/', label: 'Inicio' },

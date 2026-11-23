@@ -18,7 +18,10 @@ const years = new Date().getFullYear() - BUSINESS.since
           radiador de Quito. Hoy somos especialistas en radiadores, intercoolers, accesorios y repuestos automotrices al por mayor y menor,
           con cinco sucursales en el país.
         </p>
-        <blockquote>“{{ BUSINESS.claim }}”</blockquote>
+        <figure class="about__quote">
+          <blockquote>“{{ BUSINESS.quote }}”</blockquote>
+          <figcaption>— {{ BUSINESS.quoteAuthor }}</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -102,14 +105,24 @@ const years = new Date().getFullYear() - BUSINESS.since
       color: $ink-2;
       font-size: 1.05rem;
     }
+  }
+
+  &__quote {
+    margin: 0;
+    padding-left: 1rem;
+    border-left: 3px solid $copper;
 
     blockquote {
       margin: 0;
-      padding-left: 1rem;
-      border-left: 3px solid $copper;
       font-size: 1.3rem;
       font-weight: 700;
       line-height: 1.3;
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: $copper-deep;
     }
   }
 

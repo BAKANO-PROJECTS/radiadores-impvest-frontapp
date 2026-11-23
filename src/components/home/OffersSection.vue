@@ -3,24 +3,25 @@ import { onMounted, ref } from 'vue'
 import AddToCartButton from '@/components/shop/AddToCartButton.vue'
 import { useCatalog } from '@/composables/useCatalog'
 import { catalogService } from '@/services/catalog.service'
-import type { Product } from '@/types'
+import type { Product, Promo } from '@/types'
 import { discount, formatCents } from '@/utils/format'
-import { productImage } from '@/utils/media'
+import { imageUrl, productImage } from '@/utils/media'
 
 const { pickSale } = useCatalog()
 const items = ref<Product[]>([])
+// Promociones tipo "15% en radiadores solo en diciembre": se cargan en Admin → Ofertas.
+const promos = ref<Promo[]>([])
+const internal = (href: string) => href.startsWith('/')
 
 onMounted(async () => {
-  try {
-    items.value = (await catalogService.list({ sale: true, limit: 8 })).items
-  } catch {
-    items.value = []
-  }
+  const [sale, promo] = await Promise.allSettled([catalogService.list({ sale: true, limit: 8 }), catalogService.promos()])
+  items.value = sale.status === 'fulfilled' ? sale.value.items : []
+  promos.value = promo.status === 'fulfilled' ? promo.value : []
 })
 </script>
 
 <template>
-  <section v-if="items.length" id="ofertas" class="offers" aria-labelledby="offers-title">
+  <section v-if="items.length || promos.length" id="ofertas" class="offers" aria-labelledby="offers-title">
     <header class="offers__head">
       <p class="offers__kicker">Descuentos</p>
       <h2 id="offers-title">Ofertas por temporada</h2>
@@ -31,6 +32,19 @@ onMounted(async () => {
           <strong>Descubre todas nuestras ofertas</strong>
           <span class="offer__go"><i class="fa-solid fa-arrow-right" aria-hidden="true" /></span>
         </a>
+      </li>
+      <li v-for="(p, i) in promos" :key="`promo-${i}`" class="offer offer--promo">
+        <component
+          :is="internal(p.href) ? 'RouterLink' : 'a'"
+          v-bind="internal(p.href) ? { to: p.href } : { href: p.href || '#tienda', target: p.href ? '_blank' : undefined, rel: 'noreferrer' }"
+          class="offer__link"
+        >
+          <span class="offer__media offer__media--cover">
+            <img v-if="p.image" :src="imageUrl(p.image.url, 600)" alt="" width="600" height="450" loading="lazy" decoding="async" />
+            <b v-if="p.badge" class="offer__tag offer__tag--promo">{{ p.badge }}</b>
+          </span>
+          <span class="offer__caption">{{ p.title }} <i class="fa-solid fa-arrow-right" aria-hidden="true" /></span>
+        </component>
       </li>
       <li v-for="p in items" :key="p.id" class="offer">
         <RouterLink :to="`/producto/${p.slug}`" class="offer__link">
@@ -76,6 +90,7 @@ onMounted(async () => {
     overflow-x: auto;
     list-style: none;
     scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
     scrollbar-width: thin;
   }
 }
@@ -129,6 +144,7 @@ onMounted(async () => {
     position: relative;
     display: block;
     aspect-ratio: 4 / 3;
+    overflow: hidden;
     background: $alu;
 
     img {
@@ -148,6 +164,31 @@ onMounted(async () => {
     color: #fff;
     font-size: 0.8rem;
     font-weight: 800;
+  }
+
+  &__media--cover img {
+    object-fit: cover;
+  }
+
+  &__tag--promo {
+    background: $copper;
+    color: $night;
+  }
+
+  &__caption {
+    @include flex(row, flex-start, space-between, 0.8rem);
+    padding: 0.8rem 0.9rem 0.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    i {
+      margin-top: 0.15rem;
+      transition: transform 0.3s $ease;
+    }
+  }
+
+  &--promo:hover &__caption i {
+    transform: translateX(4px);
   }
 
   &__name {

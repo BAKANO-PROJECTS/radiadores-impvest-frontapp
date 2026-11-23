@@ -185,6 +185,10 @@
         display: none;
       }
     }
+
+    @include from('lg') {
+      width: min(40rem, 42vw);
+    }
   }
 
   &__beat {

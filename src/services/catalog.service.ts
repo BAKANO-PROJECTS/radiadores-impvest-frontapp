@@ -1,5 +1,5 @@
 import APIBase from './httpBase'
-import type { Banner, Facets, Paginated, Product } from '@/types'
+import type { Banner, Facets, Paginated, Product, Promo, Review } from '@/types'
 
 export interface ProductQuery {
   q?: string
@@ -24,6 +24,14 @@ class CatalogService extends APIBase {
 
   async banners() {
     return (await this.get<Banner[]>('banners')).data
+  }
+
+  async reviews() {
+    return (await this.get<Review[]>('content/reviews')).data
+  }
+
+  async promos() {
+    return (await this.get<Promo[]>('content/promos')).data
   }
 
   async bySlug(slug: string) {

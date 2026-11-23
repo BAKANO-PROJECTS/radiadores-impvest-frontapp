@@ -1,5 +1,7 @@
 import APIBase from './httpBase'
-import type { AdminStats, Banner, Order, OrderStatus, Paginated, Product, ProductImage } from '@/types'
+import type { AdminStats, Banner, Order, OrderStatus, Paginated, Product, ProductImage, Promo, Review, StaffUser } from '@/types'
+
+type ContentMap = { reviews: Review; promos: Promo }
 
 export type ProductInput = Partial<Omit<Product, 'id' | 'slug' | 'createdAt' | 'updatedAt'>>
 
@@ -36,6 +38,26 @@ class AdminService extends APIBase {
 
   async saveBanners(items: Pick<Banner, 'image' | 'href' | 'alt'>[]) {
     return (await this.put<Banner[]>('admin/banners', { items })).data
+  }
+
+  async content<K extends keyof ContentMap>(key: K) {
+    return (await this.get<ContentMap[K][]>(`admin/content/${key}`)).data
+  }
+
+  async saveContent<K extends keyof ContentMap>(key: K, items: ContentMap[K][]) {
+    return (await this.put<ContentMap[K][]>(`admin/content/${key}`, { items })).data
+  }
+
+  async staff() {
+    return (await this.get<StaffUser[]>('admin/users')).data
+  }
+
+  async createStaff(input: { email: string; name: string; password: string }) {
+    return (await this.post<StaffUser>('admin/users', input)).data
+  }
+
+  async updateStaff(id: string, input: { name?: string; isActive?: boolean; password?: string }) {
+    return (await this.patch<StaffUser>(`admin/users/${id}`, input)).data
   }
 
   async orders(params: Record<string, unknown>) {

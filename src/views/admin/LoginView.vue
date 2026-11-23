@@ -17,12 +17,17 @@ async function submit() {
   sending.value = true
   try {
     const u = await user.login(email.value, password.value)
+    const next = String(route.query.next || '')
+    if (u.accountType === 'staff') {
+      router.replace('/interno')
+      return
+    }
     if (u.accountType !== 'admin') {
       user.clear()
       error.value = 'Esta cuenta no tiene acceso al panel'
       return
     }
-    router.replace(String(route.query.next || '/admin'))
+    router.replace(next || '/admin')
   } catch (e) {
     error.value = errorMessage(e)
   } finally {
@@ -35,7 +40,7 @@ async function submit() {
   <main class="login">
     <form class="a-form" @submit.prevent="submit">
       <img src="/img/brand/mark.webp" alt="" />
-      <h1>Panel Impvest</h1>
+      <h1>Ingreso Impvest</h1>
       <div class="a-form__field">
         <label for="lg-email">Correo</label>
         <input id="lg-email" v-model="email" type="email" autocomplete="username" required />

@@ -8,6 +8,8 @@ export const useUserStore = defineStore('user', {
 
   getters: {
     isAdmin: (s) => s.user?.accountType === 'admin',
+    // Plataforma interna: el equipo y también el admin.
+    isStaff: (s) => s.user?.accountType === 'staff' || s.user?.accountType === 'admin',
   },
 
   actions: {

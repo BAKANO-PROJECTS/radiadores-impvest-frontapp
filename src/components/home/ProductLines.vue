@@ -7,14 +7,13 @@ const { pickCategory } = useCatalog()
 
 <template>
   <section id="productos" class="lines" aria-labelledby="lines-title">
-    <h2 id="lines-title" class="lines__title">Todo lo que enfría tu motor</h2>
-    <p class="lines__sub">Elige una línea y te llevamos a la tienda con ese filtro puesto.</p>
+    <h2 id="lines-title" class="lines__title">Autopartes 100% confiables</h2>
+    <p class="lines__sub">Elige un producto y te llevamos a nuestra tienda con ese filtro puesto.</p>
     <div class="lines__row">
-      <a v-for="(l, i) in PRODUCT_LINES" :key="l.category" href="#tienda" class="line" @click.prevent="pickCategory(l.category)">
-        <span class="line__n mono">{{ String(i + 1).padStart(2, '0') }}</span>
+      <a v-for="l in PRODUCT_LINES" :key="l.category" href="#tienda" class="line" @click.prevent="pickCategory(l.category)">
+        <span class="line__media"><img :src="l.img" alt="" loading="lazy" decoding="async" /></span>
         <strong>{{ l.title }}</strong>
         <span class="line__text">{{ l.text }}</span>
-        <img :src="l.img" alt="" loading="lazy" />
       </a>
     </div>
   </section>
@@ -61,74 +60,53 @@ const { pickCategory } = useCatalog()
 }
 
 .line {
-  @include flex(column, flex-start, flex-start, 0.3rem);
+  @include flex(column, stretch, flex-start, 0.3rem);
   @include tab-corners(1.2rem);
-  position: relative;
-  min-height: 10.5rem;
-  padding: 1.1rem;
+  padding: 0.6rem 0.6rem 1rem;
   overflow: hidden;
   background: linear-gradient(160deg, $night-3, $night-2);
-  isolation: isolate;
   transition: transform 0.4s $ease;
-
-  @include from('lg') {
-    min-height: 13rem;
-    padding: 1.3rem;
-  }
 
   &:hover {
     transform: translateY(-5px);
   }
 
-  &__n {
-    font-size: 0.7rem;
-    color: $copper;
+  // Foto clara del producto (pedido del cliente): fondo claro y sin recortar.
+  &__media {
+    @include flex(row, center, center);
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    overflow: hidden; // sin esto la foto vertical (tanque) estira el recuadro
+    border-radius: 0.8rem;
+    background: #fff;
+
+    img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      transition: transform 0.6s $ease;
+    }
+  }
+
+  &:hover &__media img {
+    transform: scale(1.05);
   }
 
   strong {
-    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    padding: 0 0.4rem;
+    font-size: clamp(1rem, 2vw, 1.25rem);
     font-weight: 800;
     font-stretch: 112%;
-    line-height: 1.02;
+    line-height: 1.05;
     text-wrap: balance;
   }
 
   &__text {
-    max-width: 24ch;
+    padding: 0 0.4rem;
     font-size: 0.82rem;
     color: $mist;
-  }
-
-  img {
-    position: absolute;
-    z-index: -1;
-    right: -14%;
-    bottom: -30%;
-    width: 60%;
-    opacity: 0.38;
-    transition: transform 0.6s $ease;
-  }
-
-  &:hover img {
-    transform: translate(-4%, -4%) rotate(-3deg);
-  }
-
-  &:nth-child(3) {
-    background: $copper;
-    color: $night;
-
-    .line__n,
-    .line__text {
-      color: $night;
-    }
-
-    img {
-      right: 6%;
-      bottom: -26%;
-      width: 14%;
-      opacity: 1;
-      transform: rotate(-12deg);
-    }
   }
 }
 </style>

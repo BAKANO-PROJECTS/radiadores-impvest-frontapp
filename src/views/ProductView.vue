@@ -45,7 +45,9 @@ const perks = [
         <div class="pdp__info">
           <span class="pdp__brand">{{ product.brand }} · {{ segmentLabel }}</span>
           <h1>{{ product.name }}</h1>
-          <p class="pdp__price">
+          <p v-if="product.featured" class="pdp__best">Más vendido</p>
+          <p class="pdp__price" :class="{ 'pdp__price--online': product.compareAtCents > product.priceCents }">
+            <span v-if="product.compareAtCents > product.priceCents" class="pdp__was">Precio normal <s>{{ formatCents(product.compareAtCents) }}</s> · comprando en línea</span>
             {{ formatCents(product.priceCents) }}
             <small>Precio en dólares. Al por mayor y menor, consulta por volumen.</small>
           </p>

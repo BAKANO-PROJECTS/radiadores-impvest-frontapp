@@ -28,7 +28,7 @@ const { form, loading, saving, uploading, upload, save, remove } = useProductFor
       <div class="a-form__field">
         <label for="pf-compare">Precio anterior (oferta)</label>
         <input id="pf-compare" v-model="form.compareAt" inputmode="decimal" placeholder="Vacío = sin oferta" />
-        <small>Si es mayor al precio, el producto sale tachado en "Ofertas por temporada".</small>
+        <small>Si es mayor al precio, sale tachado como "Precio normal" y el precio de arriba como "comprando en línea".</small>
       </div>
     </div>
     <div class="a-form__field">
@@ -72,9 +72,21 @@ const { form, loading, saving, uploading, upload, save, remove } = useProductFor
       <label for="pf-comp">Compatibilidad (una por línea)</label>
       <textarea id="pf-comp" v-model="form.compatibility" rows="3" placeholder="JAC Sunray 2.8 diésel 2012-2020" />
     </div>
+    <fieldset class="a-form__private">
+      <legend>Solo para el equipo (plataforma interna)</legend>
+      <div class="a-form__field">
+        <label for="pf-notes">Medidas y datos internos</label>
+        <textarea id="pf-notes" v-model="form.internalNotes" rows="4" placeholder="Panal 680 × 420 × 32 mm · entrada 32 mm · costo, proveedor, ubicación en bodega…" />
+        <small>No se ve en la tienda. Lo ve tu equipo en /interno.</small>
+      </div>
+      <div class="a-form__field">
+        <label>Fotos internas</label>
+        <ImageUploader :images="form.internalImages" :uploading="uploading" @upload="(f) => upload(f, 'internalImages')" @remove="(i) => form.internalImages.splice(i, 1)" />
+      </div>
+    </fieldset>
     <div class="a-form__checks">
       <label><input v-model="form.isActive" type="checkbox" /> En línea</label>
-      <label><input v-model="form.featured" type="checkbox" /> Destacado</label>
+      <label><input v-model="form.featured" type="checkbox" /> Más vendido</label>
       <label><input v-model="form.inStock" type="checkbox" /> En stock</label>
     </div>
     <div class="a-form__actions">

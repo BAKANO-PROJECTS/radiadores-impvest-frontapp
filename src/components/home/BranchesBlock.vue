@@ -34,7 +34,7 @@ const current = computed(() => BRANCHES.find((b) => b.id === active.value) ?? BR
         <p class="mono branch-card__city">{{ current.city }}, Ecuador</p>
         <a class="branch-card__phone" :href="`tel:${current.phoneIntl}`"><i class="fa-solid fa-phone" aria-hidden="true" />{{ current.phone }}</a>
         <div class="branch-card__actions">
-          <a class="branch-card__route" :href="mapsUrl(current)" target="_blank" rel="noreferrer">Cómo llegar <i class="fa-solid fa-arrow-right" aria-hidden="true" /></a>
+          <a class="branch-card__route" :href="mapsUrl(current)" target="_blank" rel="noreferrer">Ubicación Google Maps <i class="fa-solid fa-arrow-right" aria-hidden="true" /></a>
           <a class="branch-card__dial" :href="`tel:${current.phoneIntl}`">Llamar</a>
         </div>
       </article>

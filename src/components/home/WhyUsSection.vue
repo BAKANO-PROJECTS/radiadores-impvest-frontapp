@@ -1,11 +1,23 @@
 <script setup lang="ts">
-import { REVIEWS, WHY_US } from '@/config/site'
+import { onMounted, ref } from 'vue'
+import { WHY_US } from '@/config/site'
+import { catalogService } from '@/services/catalog.service'
+import type { Review } from '@/types'
+
+// Se cargan desde el panel (Admin → Reseñas); solo llegan las marcadas como visibles.
+const reviews = ref<Review[]>([])
+onMounted(async () => {
+  try {
+    reviews.value = await catalogService.reviews()
+  } catch {
+    reviews.value = []
+  }
+})
 </script>
 
 <template>
   <section id="por-que-nosotros" class="why" aria-labelledby="why-title">
     <header class="why__head">
-      <p class="why__kicker">Clientes satisfechos</p>
       <h2 id="why-title">Por qué trabajar con nosotros</h2>
     </header>
 
@@ -22,15 +34,17 @@ import { REVIEWS, WHY_US } from '@/config/site'
       </ul>
     </div>
 
-    <ul v-if="REVIEWS.length" class="reviews" aria-label="Reseñas de Google">
-      <li v-for="r in REVIEWS" :key="r.author + r.branch" class="review">
-        <span class="review__g" aria-hidden="true">G</span>
-        <span class="review__stars" aria-label="`${r.stars} de 5 estrellas`"><i v-for="s in r.stars" :key="s" class="fa-solid fa-star" aria-hidden="true" /></span>
-        <p>“{{ r.text }}”</p>
-        <strong>{{ r.author }}</strong>
-        <small class="mono">{{ r.branch }}</small>
-      </li>
-    </ul>
+    <template v-if="reviews.length">
+      <h3 class="why__sub">Clientes satisfechos</h3>
+      <ul class="reviews" aria-label="Reseñas de clientes">
+        <li v-for="(r, i) in reviews" :key="i" class="review">
+          <span class="review__stars" role="img" :aria-label="`${r.stars} de 5 estrellas`"><i v-for="s in r.stars" :key="s" class="fa-solid fa-star" aria-hidden="true" /></span>
+          <p>“{{ r.text }}”</p>
+          <strong>{{ r.author }}</strong>
+          <small class="mono">{{ r.branch }}</small>
+        </li>
+      </ul>
+    </template>
   </section>
 </template>
 
@@ -52,9 +66,9 @@ import { REVIEWS, WHY_US } from '@/config/site'
     }
   }
 
-  &__kicker {
-    @include eyebrow;
-    margin-bottom: 0.6rem;
+  &__sub {
+    @include display(clamp(1.6rem, 4vw, 2.6rem));
+    margin-top: 3.5rem;
     color: $sand;
   }
 
@@ -129,7 +143,7 @@ import { REVIEWS, WHY_US } from '@/config/site'
 
 .reviews {
   @include flex-cards(240px, 1rem);
-  margin: 3rem 0 0;
+  margin: 1.4rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -141,19 +155,6 @@ import { REVIEWS, WHY_US } from '@/config/site'
   padding: 1.5rem;
   background: #fff;
   color: $ink;
-
-  &__g {
-    @include flex(row, center, center);
-    position: absolute;
-    top: 1.2rem;
-    right: 1.2rem;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 50%;
-    background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0);
-    color: #fff;
-    font-weight: 800;
-  }
 
   &__stars {
     @include flex(row, center, flex-start, 0.15rem);

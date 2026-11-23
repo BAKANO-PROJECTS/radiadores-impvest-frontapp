@@ -23,6 +23,8 @@ export function useProductForm(id: string | null) {
     description: '',
     compatibility: '',
     images: [] as ProductImage[],
+    internalNotes: '',
+    internalImages: [] as ProductImage[],
     featured: false,
     inStock: true,
     isActive: true,
@@ -37,6 +39,8 @@ export function useProductForm(id: string | null) {
         price: (p.priceCents / 100).toFixed(2),
         compareAt: p.compareAtCents ? (p.compareAtCents / 100).toFixed(2) : '',
         compatibility: p.compatibility.join('\n'),
+        internalNotes: p.internalNotes ?? '',
+        internalImages: p.internalImages ?? [],
       })
     } catch (e) {
       toast.show(errorMessage(e), 'error')
@@ -45,11 +49,11 @@ export function useProductForm(id: string | null) {
     }
   }
 
-  async function upload(files: FileList | null) {
+  async function upload(files: FileList | null, target: 'images' | 'internalImages' = 'images') {
     if (!files?.length) return
     uploading.value = true
     try {
-      for (const file of Array.from(files)) form.images.push(await adminService.upload(file))
+      for (const file of Array.from(files)) form[target].push(await adminService.upload(file))
     } catch (e) {
       toast.show(errorMessage(e, 'No se pudo subir la imagen'), 'error')
     } finally {
@@ -77,6 +81,8 @@ export function useProductForm(id: string | null) {
       description: form.description.trim(),
       compatibility: form.compatibility.split('\n').map((c) => c.trim()).filter(Boolean),
       images: form.images,
+      internalNotes: form.internalNotes.trim(),
+      internalImages: form.internalImages,
       featured: form.featured,
       inStock: form.inStock,
       isActive: form.isActive,

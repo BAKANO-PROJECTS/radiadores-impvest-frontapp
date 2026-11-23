@@ -4,6 +4,8 @@ import { catalogService } from '@/services/catalog.service'
 import type { Banner } from '@/types'
 import { imageUrl } from '@/utils/media'
 
+// inline: dentro del hero en compu (novedades a un lado, radiador al otro).
+const props = defineProps<{ inline?: boolean }>()
 const items = ref<Banner[]>([])
 const track = ref<HTMLElement | null>(null)
 const current = ref(0)
@@ -33,7 +35,7 @@ onBeforeUnmount(() => clearInterval(timer))
 </script>
 
 <template>
-  <section v-if="items.length" class="banners" aria-label="Promociones y novedades">
+  <section v-if="items.length" class="banners" :class="props.inline ? 'banners--inline' : 'banners--top'" aria-label="Promociones y novedades">
     <div ref="track" class="banners__track" @scroll.passive="onScroll">
       <component
         :is="b.href ? 'a' : 'div'"
@@ -60,6 +62,24 @@ onBeforeUnmount(() => clearInterval(timer))
   padding-top: 0.9rem;
   padding-bottom: 0.9rem;
   background: $night;
+
+  // En compu las novedades van junto al radiador (HeroExploded), no encima.
+  &--top {
+    @include from('lg') {
+      display: none;
+    }
+  }
+
+  &--inline {
+    display: none;
+    padding: 0;
+    background: none;
+
+    @include from('lg') {
+      display: block;
+      margin-bottom: 1.4rem;
+    }
+  }
 
   &__track {
     display: flex;

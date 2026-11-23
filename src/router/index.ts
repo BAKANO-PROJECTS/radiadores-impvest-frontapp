@@ -17,7 +17,16 @@ const router = createRouter({
         { path: 'productos/:id', name: 'AdminProductEdit', component: () => import('@/views/admin/ProductEditView.vue') },
         { path: 'pedidos', name: 'AdminOrders', component: () => import('@/views/admin/OrdersView.vue') },
         { path: 'banners', name: 'AdminBanners', component: () => import('@/views/admin/BannersView.vue') },
+        { path: 'ofertas', name: 'AdminPromos', component: () => import('@/views/admin/PromosView.vue') },
+        { path: 'resenas', name: 'AdminReviews', component: () => import('@/views/admin/ReviewsView.vue') },
+        { path: 'equipo', name: 'AdminTeam', component: () => import('@/views/admin/TeamView.vue') },
       ],
+    },
+    {
+      path: '/interno',
+      name: 'Internal',
+      component: () => import('@/views/InternalView.vue'),
+      meta: { bare: true, requiresStaff: true, title: 'Impvest · Plataforma interna' },
     },
     { path: '/:pathMatch(.*)*', name: 'NotFound', component: () => import('@/views/NotFoundView.vue') },
   ],
@@ -29,10 +38,13 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
-  if (!to.matched.some((r) => r.meta.requiresAdmin)) return true
+  const admin = to.matched.some((r) => r.meta.requiresAdmin)
+  const staff = to.matched.some((r) => r.meta.requiresStaff)
+  if (!admin && !staff) return true
   const user = useUserStore()
   await user.restore()
-  return user.isAdmin ? true : { name: 'Login', query: { next: to.fullPath } }
+  const ok = admin ? user.isAdmin : user.isStaff
+  return ok ? true : { name: 'Login', query: { next: to.fullPath } }
 })
 
 router.afterEach((to) => {

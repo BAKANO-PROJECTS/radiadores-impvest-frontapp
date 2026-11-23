@@ -34,6 +34,9 @@ export interface Product {
   featured: boolean
   inStock: boolean
   isActive: boolean
+  // Solo llegan desde el panel y la plataforma interna.
+  internalNotes?: string
+  internalImages?: ProductImage[]
   createdAt: string
   updatedAt: string
 }
@@ -44,6 +47,30 @@ export interface Banner {
   href: string
   alt: string
   order: number
+}
+
+export interface Review {
+  author: string
+  branch: string
+  stars: number
+  text: string
+  visible: boolean
+}
+
+export interface Promo {
+  title: string
+  badge: string
+  image: ProductImage | null
+  href: string
+  visible: boolean
+}
+
+export interface StaffUser {
+  id: string
+  email: string
+  name: string
+  isActive: boolean
+  lastLoginAt: string | null
 }
 
 export interface Paginated<T> {
