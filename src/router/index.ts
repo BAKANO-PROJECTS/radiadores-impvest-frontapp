@@ -6,6 +6,7 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'Home', component: () => import('@/views/HomeView.vue') },
     { path: '/producto/:slug', name: 'Product', component: () => import('@/views/ProductView.vue') },
+    { path: '/pago/respuesta', name: 'PaymentResult', component: () => import('@/views/PaymentResultView.vue'), meta: { title: 'Pago · Radiadores Impvest' } },
     { path: '/admin/login', name: 'Login', component: () => import('@/views/admin/LoginView.vue'), meta: { bare: true, title: 'Panel Impvest' } },
     {
       path: '/admin',

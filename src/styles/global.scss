@@ -156,3 +156,8 @@ button {
     animation-iteration-count: 1 !important;
   }
 }
+
+// Payphone a ancho completo en el carrito y en celular.
+#pp-button > * {
+  max-width: 100% !important;
+}

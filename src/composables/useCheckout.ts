@@ -1,18 +1,18 @@
-import { computed, reactive, ref } from 'vue'
+import { computed, nextTick, reactive, ref } from 'vue'
 import { BRANCHES } from '@/config/site'
+import { renderPayphone } from '@/composables/usePayphone'
 import { orderService } from '@/services/order.service'
 import { useCartStore } from '@/stores/cart'
-import type { Order } from '@/types'
 import { errorMessage } from '@/utils/format'
 
 const PHONE = /^(\+?593|0)?\s?\d{2}[\s-]?\d{3}[\s-]?\d{3,4}$/
 
 export function useCheckout() {
   const cart = useCartStore()
-  const step = ref<'cart' | 'form' | 'done'>('cart')
+  const step = ref<'cart' | 'form' | 'pay' | 'done'>('cart')
   const sending = ref(false)
   const error = ref('')
-  const result = ref<{ order: Order; whatsappUrl: string } | null>(null)
+  const result = ref<Awaited<ReturnType<typeof orderService.create>> | null>(null)
   const form = reactive({
     name: '',
     phone: '',
@@ -32,7 +32,7 @@ export function useCheckout() {
     return ''
   })
 
-  async function submit() {
+  async function submit(channel: 'whatsapp' | 'payphone' = 'whatsapp') {
     error.value = problem.value
     if (error.value || !cart.lines.length) return
     sending.value = true
@@ -50,7 +50,15 @@ export function useCheckout() {
         delivery: form.delivery,
         branch: form.delivery === 'retiro' ? form.branch : undefined,
         notes: form.notes.trim() || undefined,
+        channel,
       })
+      if (channel === 'payphone' && result.value.payphone) {
+        // El carrito se vacía en /pago/respuesta, cuando Payphone confirma el cobro.
+        step.value = 'pay'
+        await nextTick()
+        await renderPayphone(result.value.payphone, 'pp-button')
+        return
+      }
       cart.clear()
       step.value = 'done'
       window.open(result.value.whatsappUrl, '_blank', 'noopener')

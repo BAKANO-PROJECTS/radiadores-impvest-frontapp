@@ -13,6 +13,7 @@ const STATUSES: { id: OrderStatus; label: string }[] = [
   { id: 'delivered', label: 'Entregado' },
   { id: 'cancelled', label: 'Cancelado' },
 ]
+const PAY_LABEL = { none: '', pending: 'Tarjeta · sin pagar', paid: 'Tarjeta · PAGADO', failed: 'Tarjeta · rechazado' }
 const toast = useToastStore()
 const status = ref('')
 const items = ref<Order[]>([])
@@ -50,7 +51,10 @@ onMounted(load)
           <strong>{{ o.customer.name }} · {{ o.customer.phone }}</strong>
           <span class="mono">{{ o.code }} · {{ new Date(o.createdAt).toLocaleString('es-EC') }} · {{ o.delivery === 'retiro' ? `Retiro ${branchName(o.branch)}` : `Envío a ${o.customer.city}` }}</span>
         </div>
-        <span class="a-row__price">{{ formatCents(o.totalCents) }}</span>
+        <span class="a-row__price">
+          {{ formatCents(o.totalCents) }}
+          <small v-if="o.channel === 'payphone'" class="mono">{{ PAY_LABEL[o.payment?.status ?? 'pending'] }}</small>
+        </span>
         <select :value="o.status" @change="setStatus(o, ($event.target as HTMLSelectElement).value as OrderStatus)">
           <option v-for="s in STATUSES" :key="s.id" :value="s.id">{{ s.label }}</option>
         </select>
@@ -61,6 +65,7 @@ onMounted(load)
         <li v-for="it in o.items" :key="it.code">{{ it.qty }} × {{ it.name }} ({{ it.code }}) · {{ formatCents(it.priceCents * it.qty) }}</li>
         <li v-if="o.customer.address">Dirección: {{ o.customer.address }}</li>
         <li v-if="o.notes">Nota: {{ o.notes }}</li>
+        <li v-if="o.payment?.status === 'paid'">Payphone: autorización {{ o.payment.authorizationCode }}</li>
       </ul>
     </li>
     <li v-if="!items.length" class="a-card">No hay pedidos con ese filtro.</li>

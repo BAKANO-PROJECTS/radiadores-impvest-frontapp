@@ -265,6 +265,25 @@
     color: $danger;
     font-size: 0.88rem;
   }
+
+  &__alt {
+    justify-content: center;
+  }
+}
+
+// Cajita de Payphone: el marco es nuestro, el interior es de Payphone.
+.pay-box {
+  @include flex(column, stretch, flex-start, 1rem);
+  padding-top: 0.8rem;
+
+  &__sum {
+    font-size: 1.05rem;
+  }
+
+  &__frame {
+    width: 100%;
+    min-height: 18rem;
+  }
 }
 
 .order-done {

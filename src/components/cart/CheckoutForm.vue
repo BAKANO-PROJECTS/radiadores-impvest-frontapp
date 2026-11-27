@@ -7,7 +7,7 @@ const form = props.checkout.form
 </script>
 
 <template>
-  <form class="checkout" novalidate @submit.prevent="checkout.submit()">
+  <form class="checkout" novalidate @submit.prevent="checkout.submit('payphone')">
     <div class="checkout__group">
       <label for="co-name">Nombre y apellido</label>
       <input id="co-name" v-model="form.name" autocomplete="name" required />
@@ -41,13 +41,20 @@ const form = props.checkout.form
       </select>
     </div>
     <div class="checkout__group">
+      <label for="co-email">Correo (opcional, para tu comprobante)</label>
+      <input id="co-email" v-model="form.email" type="email" autocomplete="email" />
+    </div>
+    <div class="checkout__group">
       <label for="co-notes">Placa, año o comentario (opcional)</label>
       <textarea id="co-notes" v-model="form.notes" rows="2" />
     </div>
     <p v-if="checkout.error.value" class="checkout__error" role="alert">{{ checkout.error.value }}</p>
     <button type="submit" class="checkout-btn" :disabled="checkout.sending.value">
-      <span class="checkout-btn__label">{{ checkout.sending.value ? 'Registrando…' : 'Enviar pedido' }}</span>
-      <span class="checkout-btn__sub">Queda registrado y te atendemos por WhatsApp</span>
+      <span class="checkout-btn__label">{{ checkout.sending.value ? 'Preparando…' : 'Pagar con tarjeta' }}</span>
+      <span class="checkout-btn__sub">Pago seguro con Payphone: crédito o débito</span>
+    </button>
+    <button type="button" class="ask-btn checkout__alt" :disabled="checkout.sending.value" @click="checkout.submit('whatsapp')">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true" /> Prefiero coordinar por WhatsApp
     </button>
   </form>
 </template>

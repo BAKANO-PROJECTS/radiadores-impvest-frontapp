@@ -9,7 +9,7 @@ import { formatCents } from '@/utils/format'
 const cart = useCartStore()
 const checkout = useCheckout()
 const step = checkout.step
-const title = computed(() => ({ cart: 'Tu pedido', form: 'Tus datos', done: 'Pedido registrado' })[step.value])
+const title = computed(() => ({ cart: 'Tu pedido', form: 'Tus datos', pay: 'Pago con tarjeta', done: 'Pedido registrado' })[step.value])
 
 useBodyLock(toRef(cart, 'open'))
 
@@ -27,7 +27,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <button type="button" class="cart__scrim" aria-label="Cerrar carrito" @click="close" />
     <aside class="cart__panel" role="dialog" aria-modal="true" :aria-label="title">
       <header class="cart__head">
-        <button v-if="step === 'form'" type="button" class="cart__back" @click="step = 'cart'">← Volver</button>
+        <button v-if="step === 'form' || step === 'pay'" type="button" class="cart__back" @click="step = step === 'pay' ? 'form' : 'cart'">← Volver</button>
         <h2>{{ title }}</h2>
         <button type="button" class="cart__close" @click="close">Cerrar</button>
       </header>
@@ -40,6 +40,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           <a class="ask-btn" :href="checkout.result.value.whatsappUrl" target="_blank" rel="noreferrer">
             <i class="fa-brands fa-whatsapp" aria-hidden="true" /> Abrir WhatsApp
           </a>
+        </div>
+
+        <div v-else-if="step === 'pay' && checkout.result.value" class="pay-box">
+          <p class="pay-box__sum">
+            Pedido <span class="mono">{{ checkout.result.value.order.code }}</span> ·
+            <strong>{{ formatCents(checkout.result.value.order.totalCents) }}</strong>
+          </p>
+          <p v-if="checkout.error.value" class="checkout__error" role="alert">{{ checkout.error.value }}</p>
+          <div id="pp-button" class="pay-box__frame" />
+          <p class="cart__fine">El formulario es de Payphone y vence en 10 minutos. Si vence, vuelve y toca “Pagar con tarjeta” otra vez.</p>
         </div>
 
         <CheckoutForm v-else-if="step === 'form'" :checkout="checkout" />

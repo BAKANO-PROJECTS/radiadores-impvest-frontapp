@@ -117,7 +117,22 @@ export interface Order {
   notes: string
   channel: 'whatsapp' | 'payphone'
   status: OrderStatus
+  payment?: { status: 'none' | 'pending' | 'paid' | 'failed'; authorizationCode?: string; paidAt?: string }
   createdAt: string
+}
+
+/** Configuración de la Cajita de Pagos que arma el backend (montos en centavos). */
+export interface PayphoneBoxConfig {
+  token: string
+  storeId: string
+  clientTransactionId: string
+  amount: number
+  amountWithoutTax: number
+  currency: string
+  reference: string
+  email?: string
+  phoneNumber?: string
+  documentId?: string
 }
 
 export interface SessionUser {
