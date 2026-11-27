@@ -1,0 +1,270 @@
+@use '../index' as *;
+
+// Página /pago: banda oscura arriba (como la ficha de producto) y tarjetas claras encima.
+.pay {
+  @include pad-x;
+  min-height: 90dvh;
+  margin-top: -$header-h;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+  background: linear-gradient(180deg, $night 0 22rem, $alu 22rem);
+
+  @include from('lg') {
+    padding-top: 7.5rem;
+  }
+
+  &__crumbs {
+    @include flex(row, center, flex-start, 0.5rem);
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+    @include mono(0.75rem);
+    color: $mist;
+
+    a,
+    button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+
+      &:hover {
+        color: $alu;
+      }
+    }
+
+    [aria-current] {
+      color: $alu;
+    }
+  }
+
+  &__head {
+    @include flex(column, flex-start, flex-start, 0.6rem);
+    max-width: 40rem;
+    margin-bottom: 1.8rem;
+    color: $alu;
+
+    h1 {
+      @include display(clamp(2.2rem, 7vw, 4rem));
+    }
+
+    p:last-child {
+      color: $alu-3;
+    }
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+    color: $copper;
+  }
+
+  &__layout {
+    @include flex(column, stretch, flex-start, 1rem);
+
+    @include from('lg') {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+  }
+
+  &__card {
+    @include tab-corners(1.4rem);
+    padding: 1.2rem;
+    background: #fff;
+    box-shadow: 0 18px 40px -24px rgb(10 24 32 / 0.45);
+
+    @include from('md') {
+      padding: 1.8rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+  }
+
+  // En celular el resumen va primero: el total se ve antes de escribir la tarjeta.
+  &__box {
+    order: 2;
+
+    @include from('lg') {
+      flex: 1.4 1 0;
+      order: 0;
+    }
+  }
+
+  &__summary {
+    @include flex(column, stretch, flex-start, 1rem);
+    order: 1;
+
+    @include from('lg') {
+      position: sticky;
+      top: calc(#{$header-h} + 1rem);
+      flex: 1 1 0;
+      order: 0;
+    }
+  }
+
+  &__box-head,
+  &__summary-head {
+    @include flex(row, center, space-between, 0.8rem);
+    flex-wrap: wrap;
+  }
+
+  &__box-head {
+    margin-bottom: 1rem;
+  }
+
+  &__timer {
+    @include flex(row, center, flex-start, 0.4rem);
+    padding: 0.35rem 0.7rem;
+    border-radius: 2rem;
+    background: $surface;
+    @include mono(0.8rem);
+    color: $ink-2;
+    font-variant-numeric: tabular-nums;
+
+    &.is-low {
+      background: rgba($danger, 0.1);
+      color: $danger;
+    }
+  }
+
+  &__frame {
+    width: 100%;
+    min-height: 22rem;
+  }
+
+  &__expired,
+  &__empty {
+    @include flex(column, flex-start, flex-start, 1rem);
+
+    p {
+      color: $ink-2;
+    }
+  }
+
+  &__empty {
+    max-width: 32rem;
+  }
+
+  &__code {
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.3rem;
+    background: $cap;
+    @include mono(0.8rem);
+    color: $ink;
+  }
+
+  &__items {
+    @include flex(column, stretch, flex-start, 0.8rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      @include flex(row, center, flex-start, 0.8rem);
+    }
+
+    img {
+      flex: none;
+      width: 4.4rem;
+      height: auto;
+      padding: 0.3rem;
+      border-radius: 0.6rem;
+      background: $surface;
+    }
+
+    div {
+      @include flex(column, flex-start, flex-start, 0.15rem);
+      flex: 1;
+      min-width: 0;
+    }
+
+    strong {
+      font-size: 0.92rem;
+      line-height: 1.2;
+    }
+
+    .mono {
+      @include mono(0.72rem);
+      color: $ink-2;
+    }
+  }
+
+  &__line-total {
+    @include mono(0.9rem);
+    font-weight: 600;
+  }
+
+  &__facts {
+    @include flex(column, stretch, flex-start, 0.4rem);
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid $alu-2;
+    font-size: 0.88rem;
+
+    div {
+      @include flex(row, flex-start, space-between, 1rem);
+    }
+
+    dt {
+      color: $ink-2;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+
+  &__total {
+    @include flex(row, baseline, space-between, 1rem);
+    padding-top: 1rem;
+    border-top: 1px solid $alu-2;
+
+    strong {
+      @include mono(1.8rem);
+      font-weight: 600;
+    }
+  }
+
+  &__alts {
+    @include flex(column, flex-start, flex-start, 0.6rem);
+  }
+
+  &__link {
+    @include flex(row, center, flex-start, 0.4rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $copper-deep;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  &__trust {
+    @include flex(row, center, center, 0.6rem 1.6rem);
+    flex-wrap: wrap;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    color: $ink-2;
+
+    li {
+      @include flex(row, center, flex-start, 0.45rem);
+    }
+
+    i {
+      color: $copper-deep;
+    }
+  }
+}

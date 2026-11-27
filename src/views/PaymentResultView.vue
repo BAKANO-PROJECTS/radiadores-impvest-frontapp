@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { clearPending } from '@/composables/usePayphone'
 import { whatsappUrl } from '@/config/site'
 import { orderService } from '@/services/order.service'
 import { useCartStore } from '@/stores/cart'
@@ -28,7 +29,10 @@ onMounted(async () => {
     order.value = res.order
     chatUrl.value = res.whatsappUrl
     state.value = res.paid ? 'paid' : 'failed'
-    if (res.paid) cart.clear()
+    if (res.paid) {
+      cart.clear()
+      clearPending()
+    }
   } catch (e) {
     state.value = 'error'
     error.value = errorMessage(e, 'No pudimos confirmar tu pago.')

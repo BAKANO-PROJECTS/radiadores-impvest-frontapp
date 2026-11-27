@@ -1,6 +1,7 @@
-import { computed, nextTick, reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { BRANCHES } from '@/config/site'
-import { renderPayphone } from '@/composables/usePayphone'
+import { savePending } from '@/composables/usePayphone'
 import { orderService } from '@/services/order.service'
 import { useCartStore } from '@/stores/cart'
 import { errorMessage } from '@/utils/format'
@@ -9,7 +10,8 @@ const PHONE = /^(\+?593|0)?\s?\d{2}[\s-]?\d{3}[\s-]?\d{3,4}$/
 
 export function useCheckout() {
   const cart = useCartStore()
-  const step = ref<'cart' | 'form' | 'pay' | 'done'>('cart')
+  const router = useRouter()
+  const step = ref<'cart' | 'form' | 'done'>('cart')
   const sending = ref(false)
   const error = ref('')
   const result = ref<Awaited<ReturnType<typeof orderService.create>> | null>(null)
@@ -53,10 +55,11 @@ export function useCheckout() {
         channel,
       })
       if (channel === 'payphone' && result.value.payphone) {
-        // El carrito se vacía en /pago/respuesta, cuando Payphone confirma el cobro.
-        step.value = 'pay'
-        await nextTick()
-        await renderPayphone(result.value.payphone, 'pp-button')
+        // El pago va en página completa; el carrito se vacía en /pago/respuesta cuando Payphone confirma.
+        savePending({ order: result.value.order, whatsappUrl: result.value.whatsappUrl, payphone: result.value.payphone })
+        cart.open = false
+        step.value = 'cart'
+        await router.push({ name: 'Pay' })
         return
       }
       cart.clear()

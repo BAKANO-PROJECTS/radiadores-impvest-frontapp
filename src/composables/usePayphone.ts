@@ -1,4 +1,4 @@
-import type { PayphoneBoxConfig } from '@/types'
+import type { Order, PayphoneBoxConfig } from '@/types'
 
 const CDN = 'https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box'
 let loading: Promise<void> | null = null
@@ -29,4 +29,39 @@ function load(): Promise<void> {
 export async function renderPayphone(config: PayphoneBoxConfig, containerId: string) {
   await load()
   new PPaymentButtonBox({ ...config, lang: 'es', defaultMethod: 'card', timeZone: -5 }).render(containerId)
+}
+
+export interface PendingPayment {
+  order: Order
+  whatsappUrl: string
+  payphone: PayphoneBoxConfig
+  savedAt: number
+}
+
+const KEY = 'iv_pay_v1'
+export const PAY_TTL_MS = 10 * 60 * 1000 // la Cajita vence a los 10 minutos
+
+// sessionStorage: sobrevive a recargar /pago, pero no queda en otras pestañas ni días después.
+export function savePending(data: Omit<PendingPayment, 'savedAt'>) {
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify({ ...data, savedAt: Date.now() }))
+  } catch {
+    /* sin storage: /pago muestra "vuelve al carrito" */
+  }
+}
+
+export function loadPending(): PendingPayment | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(KEY) || 'null') as PendingPayment | null
+  } catch {
+    return null
+  }
+}
+
+export function clearPending() {
+  try {
+    sessionStorage.removeItem(KEY)
+  } catch {
+    /* nada que limpiar */
+  }
 }
