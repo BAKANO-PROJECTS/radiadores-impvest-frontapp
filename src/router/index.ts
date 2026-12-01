@@ -19,6 +19,7 @@ const router = createRouter({
         { path: 'productos/:id', name: 'AdminProductEdit', component: () => import('@/views/admin/ProductEditView.vue') },
         { path: 'pedidos', name: 'AdminOrders', component: () => import('@/views/admin/OrdersView.vue') },
         { path: 'banners', name: 'AdminBanners', component: () => import('@/views/admin/BannersView.vue') },
+        { path: 'productos-inicio', name: 'AdminLines', component: () => import('@/views/admin/LinesView.vue') },
         { path: 'ofertas', name: 'AdminPromos', component: () => import('@/views/admin/PromosView.vue') },
         { path: 'resenas', name: 'AdminReviews', component: () => import('@/views/admin/ReviewsView.vue') },
         { path: 'equipo', name: 'AdminTeam', component: () => import('@/views/admin/TeamView.vue') },

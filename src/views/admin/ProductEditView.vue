@@ -75,8 +75,8 @@ const { form, loading, saving, uploading, upload, save, remove } = useProductFor
     <fieldset class="a-form__private">
       <legend>Solo para el equipo (plataforma interna)</legend>
       <div class="a-form__field">
-        <label for="pf-notes">Medidas y datos internos</label>
-        <textarea id="pf-notes" v-model="form.internalNotes" rows="4" placeholder="Panal 680 × 420 × 32 mm · entrada 32 mm · costo, proveedor, ubicación en bodega…" />
+        <label for="pf-notes">Información interna (número de parte, medidas, costo…)</label>
+        <textarea id="pf-notes" v-model="form.internalNotes" rows="4" placeholder="N.º de parte 21460-ED000 · Panal 680 × 420 × 32 mm · entrada 32 mm · proveedor, ubicación en bodega…" />
         <small>No se ve en la tienda. Lo ve tu equipo en /interno.</small>
       </div>
       <div class="a-form__field">
@@ -85,7 +85,7 @@ const { form, loading, saving, uploading, upload, save, remove } = useProductFor
       </div>
     </fieldset>
     <div class="a-form__checks">
-      <label><input v-model="form.isActive" type="checkbox" /> En línea</label>
+      <label><input v-model="form.isActive" type="checkbox" /> En línea (desmárcalo para que solo lo vea tu equipo)</label>
       <label><input v-model="form.featured" type="checkbox" /> Más vendido</label>
       <label><input v-model="form.inStock" type="checkbox" /> En stock</label>
     </div>

@@ -57,6 +57,14 @@ export interface Review {
   visible: boolean
 }
 
+/** Lo que el panel cambia de una línea de "Productos" del inicio; vacío = valor por defecto. */
+export interface LineOverride {
+  category: Category
+  title: string
+  text: string
+  image: ProductImage | null
+}
+
 export interface Promo {
   title: string
   badge: string

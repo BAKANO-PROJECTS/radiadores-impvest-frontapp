@@ -20,7 +20,7 @@ const years = new Date().getFullYear() - BUSINESS.since
         </p>
         <figure class="about__quote">
           <blockquote>“{{ BUSINESS.quote }}”</blockquote>
-          <figcaption>— {{ BUSINESS.quoteAuthor }}</figcaption>
+          <figcaption>— {{ BUSINESS.quoteAuthor }}, {{ BUSINESS.quoteRole }}</figcaption>
         </figure>
       </div>
     </div>

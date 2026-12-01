@@ -22,13 +22,10 @@ export function useHeroTimeline(root: Ref<HTMLElement | null>) {
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(el)
       const mobile = window.matchMedia('(max-width: 767px)').matches
-      // Compu ancha: arranca a la derecha y más chico para dejar las novedades a la izquierda.
-      const wide = window.matchMedia('(min-width: 1024px)').matches
       const hidden = 'inset(0% 0% 100% 0%)'
       const shown = 'inset(0% 0% 0% 0%)'
       const spread = mobile ? 1.55 : 2.6
 
-      if (wide) gsap.set(q('.hero__rad'), { xPercent: 40, scale: 0.7 })
       gsap.from(q('.hero__rad'), { yPercent: 18, rotateX: 22, duration: 1.4, ease: 'expo.out' })
       gsap.set(q('[data-beat="1"]'), { clipPath: hidden, yPercent: 8 })
       gsap.set(q('.hero__callout'), { clipPath: 'inset(0% 100% 0% 0%)' })
@@ -46,7 +43,7 @@ export function useHeroTimeline(root: Ref<HTMLElement | null>) {
 
       // 1. Se abre y aparecen los tres argumentos
       tl.to(q('[data-beat="0"]'), { clipPath: hidden, yPercent: -10, duration: 0.5 }, 0.2)
-        .to(q('.hero__rad'), { scale: mobile ? 0.8 : 0.86, xPercent: 0, rotateY: -8, rotateX: 6, duration: 1.2, ease: 'power1.inOut' }, 0.2)
+        .to(q('.hero__rad'), { scale: mobile ? 0.8 : 0.86, rotateY: -8, rotateX: 6, duration: 1.2, ease: 'power1.inOut' }, 0.2)
         .to(q('.hero__part--left'), { xPercent: -100 * spread, rotateY: 34, z: 60, duration: 1.2, ease: 'power2.inOut' }, 0.2)
         .to(q('.hero__part--right'), { xPercent: 100 * spread, rotateY: -34, z: 60, duration: 1.2, ease: 'power2.inOut' }, 0.2)
         .to(q('.hero__sweep'), { xPercent: 260, duration: 1.4 }, 0.3)

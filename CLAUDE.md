@@ -33,6 +33,8 @@ Verificación: `pnpm build` + navegador a 390 / 768 / 1440 px.
   `public/products/<CODE>.webp` y `-sm.webp`.
 - SEO: `useSeo` pone título, canonical, OG y JSON-LD (`AutoPartsStore`, `Product`). Sitemap: el back lo genera y
   `vercel.json` reescribe `/sitemap.xml`. Pendiente para máximo SEO: prerender de `/producto/:slug`.
-- Admin en `/admin` (login con la cuenta del `.env` del back): productos, pedidos, banners, ofertas, reseñas y equipo.
+- Admin en `/admin` (login con la cuenta del `.env` del back): productos, pedidos, banners, fotos del inicio (`/admin/productos-inicio`, bloque `lines`), ofertas, reseñas y equipo.
+  Fotos de "Productos": `public/img/lines/*.webp` 800×600, recortadas sobre fondo naranja con marca de agua IMPVEST.
 - Plataforma interna en `/interno` (cuentas `staff` creadas en Admin → Equipo): buscador con medidas y fotos privadas.
-  Mismo login `/admin/login`; una cuenta `staff` cae directo en `/interno`.
+  Mismo login `/admin/login`; una cuenta `staff` cae directo en `/interno`. El menú público tiene "Equipo" → `/interno`.
+  Producto con "En línea" desmarcado = solo interno (no sale en la tienda, sí en `/interno`).

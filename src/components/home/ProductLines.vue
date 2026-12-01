@@ -1,8 +1,25 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { PRODUCT_LINES } from '@/config/site'
 import { useCatalog } from '@/composables/useCatalog'
+import { catalogService } from '@/services/catalog.service'
+import { imageUrl } from '@/utils/media'
 
 const { pickCategory } = useCatalog()
+const lines = ref(PRODUCT_LINES)
+
+// Lo que Jean Carlo cambia en /admin/productos-inicio pisa la foto o el texto por defecto.
+onMounted(async () => {
+  try {
+    const saved = await catalogService.lines()
+    lines.value = PRODUCT_LINES.map((l) => {
+      const o = saved.find((s) => s.category === l.category)
+      return o ? { ...l, title: o.title || l.title, text: o.text || l.text, img: o.image ? imageUrl(o.image.url, 800) : l.img } : l
+    })
+  } catch {
+    /* sin conexión: quedan las fotos por defecto */
+  }
+})
 </script>
 
 <template>
@@ -10,8 +27,8 @@ const { pickCategory } = useCatalog()
     <h2 id="lines-title" class="lines__title">Autopartes 100% confiables</h2>
     <p class="lines__sub">Elige un producto y te llevamos a nuestra tienda con ese filtro puesto.</p>
     <div class="lines__row">
-      <a v-for="l in PRODUCT_LINES" :key="l.category" href="#tienda" class="line" @click.prevent="pickCategory(l.category)">
-        <span class="line__media"><img :src="l.img" alt="" loading="lazy" decoding="async" /></span>
+      <a v-for="l in lines" :key="l.category" href="#tienda" class="line" @click.prevent="pickCategory(l.category)">
+        <span class="line__media"><img :src="l.img" alt="" width="800" height="600" loading="lazy" decoding="async" /></span>
         <strong>{{ l.title }}</strong>
         <span class="line__text">{{ l.text }}</span>
       </a>
@@ -71,21 +88,20 @@ const { pickCategory } = useCatalog()
     transform: translateY(-5px);
   }
 
-  // Foto clara del producto (pedido del cliente): fondo claro y sin recortar.
+  // Fotos 800×600 recortadas sobre fondo naranja con marca de agua (pedido del cliente, 24 nov).
   &__media {
     @include flex(row, center, center);
     aspect-ratio: 4 / 3;
     margin-bottom: 0.5rem;
-    padding: 0.5rem;
-    overflow: hidden; // sin esto la foto vertical (tanque) estira el recuadro
+    overflow: hidden; // sin esto una foto vertical estira el recuadro
     border-radius: 0.8rem;
-    background: #fff;
+    background: $copper;
 
     img {
       width: 100%;
       height: 100%;
       min-height: 0;
-      object-fit: contain;
+      object-fit: cover;
       transition: transform 0.6s $ease;
     }
   }

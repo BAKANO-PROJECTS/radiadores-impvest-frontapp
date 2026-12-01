@@ -62,7 +62,7 @@ async function save() {
     <button type="button" class="a-btn" :disabled="saving || uploading || loading" @click="save">{{ saving ? 'Guardando…' : 'Guardar cambios' }}</button>
   </div>
   <p class="a-hint">
-    Son las imágenes que pasan arriba del radiador (promos, Halloween, 3x1…). Tamaño recomendado 1600×700 px, máximo 10.
+    Son las imágenes que pasan arriba del radiador (promos, Halloween, 3x1…). Medida exacta: 1600×700 px (o cualquier imagen con esa proporción, por ejemplo 1280×560). Se ve completa en celular y computadora. Máximo 10.
     Los cambios se publican al guardar.
   </p>
   <p v-if="loading">Cargando…</p>

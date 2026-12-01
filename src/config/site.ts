@@ -19,7 +19,8 @@ export const BUSINESS = {
   claim: 'Más que radiadores, somos el impulso que mantiene a Ecuador en movimiento.',
   // Frase de "Nosotros" (pedido del cliente, 13 nov).
   quote: 'Detrás de una tienda de radiadores, nuestra pasión y propósito es servir y encontrar soluciones para cada persona que nos necesita.',
-  quoteAuthor: 'Carlos Moore',
+  quoteAuthor: 'Ing. Carlos Mora',
+  quoteRole: 'Socio fundador de Impvest Radiadores',
   mission:
     'En Impvest ofrecemos autopartes de alta calidad, con amplio stock inmediato y confianza garantizada para tu vehículo o camión.',
   vision:
@@ -73,8 +74,9 @@ export const CATEGORIES: { id: Category; label: string; icon: string }[] = [
 export const categoryLabel = (id: string) => CATEGORIES.find((c) => c.id === id)?.label ?? id
 
 // Sección "Productos" del inicio: 7 líneas, cada una abre la tienda filtrada.
-export const PRODUCT_LINES: { category: Category; title: string; text: string; img: string }[] = [
-  { category: 'radiador', title: 'Radiadores', text: 'Autos, SUV, vans, buses, camiones y maquinaria pesada.', img: '/products/RD-KW-008-sm.webp' },
+export type ProductLine = { category: Category; title: string; text: string; img: string }
+export const PRODUCT_LINES: ProductLine[] = [
+  { category: 'radiador', title: 'Radiadores', text: 'Autos, SUV, vans, buses, camiones y maquinaria pesada.', img: '/img/lines/radiador.webp' },
   { category: 'intercooler', title: 'Intercoolers', text: 'Para motores turbo diésel y gasolina.', img: '/img/lines/intercooler.webp' },
   { category: 'tanque', title: 'Tanques de radiador', text: 'Originales de alta resistencia. Nuestra especialidad desde 1994.', img: '/img/lines/tanque.webp' },
   { category: 'accesorio', title: 'Accesorios y herramientas', text: 'Tapas, herramientas y todo para tu taller automotriz.', img: '/img/lines/accesorios.webp' },
@@ -131,6 +133,8 @@ export const NAV = [
   { href: '/#sucursales', label: 'Sucursales' },
   { href: '/#ofertas', label: 'Ofertas por temporada' },
   { href: '/#por-que-nosotros', label: 'Por qué trabajar con nosotros' },
+  // Entrada del personal: pide usuario y clave (creados en Admin → Equipo) y abre la plataforma interna.
+  { href: '/interno', label: 'Equipo' },
 ]
 
 export const whatsappUrl = (message: string) =>

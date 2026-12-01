@@ -87,8 +87,9 @@ const photos = (p: Product) => [...p.images, ...(p.internalImages ?? [])]
               {{ formatCents(p.priceCents) }}
               <s v-if="p.compareAtCents > p.priceCents">{{ formatCents(p.compareAtCents) }}</s>
               <span class="a-badge" :class="p.inStock ? 'a-badge--on' : 'a-badge--off'">{{ p.inStock ? 'En stock' : 'Bajo pedido' }}</span>
+              <span v-if="!p.isActive" class="a-badge a-badge--off">Solo interno</span>
             </span>
-            <p v-if="p.internalNotes" class="internal__notes">{{ p.internalNotes }}</p>
+            <p v-if="p.internalNotes" class="internal__notes"><b>Solo equipo:</b> {{ p.internalNotes }}</p>
             <p v-if="p.compatibility.length"><b>Compatible:</b> {{ p.compatibility.join(', ') }}</p>
             <p v-if="p.description">{{ p.description }}</p>
           </div>

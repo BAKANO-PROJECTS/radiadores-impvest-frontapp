@@ -1,7 +1,8 @@
 import APIBase from './httpBase'
-import type { AdminStats, Banner, Order, OrderStatus, Paginated, Product, ProductImage, Promo, Review, StaffUser } from '@/types'
+import { shrinkImage } from '@/utils/media'
+import type { AdminStats, Banner, LineOverride, Order, OrderStatus, Paginated, Product, ProductImage, Promo, Review, StaffUser } from '@/types'
 
-type ContentMap = { reviews: Review; promos: Promo }
+type ContentMap = { reviews: Review; promos: Promo; lines: LineOverride }
 
 export type ProductInput = Partial<Omit<Product, 'id' | 'slug' | 'createdAt' | 'updatedAt'>>
 
@@ -32,7 +33,7 @@ class AdminService extends APIBase {
 
   async upload(file: File) {
     const form = new FormData()
-    form.append('image', file)
+    form.append('image', await shrinkImage(file))
     return (await this.post<ProductImage>('admin/uploads', form)).data
   }
 
