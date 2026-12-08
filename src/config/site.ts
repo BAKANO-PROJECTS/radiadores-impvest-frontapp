@@ -1,7 +1,7 @@
 // Todo el copy y los datos fijos del negocio viven acá, no dentro de los componentes.
 import type { Category, Segment } from '@/types'
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.impvestradiadores.com').replace(/\/+$/, '')
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.radiadoresimpvest.com').replace(/\/+$/, '')
 
 export const BUSINESS = {
   name: 'Radiadores Impvest',

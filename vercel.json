@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/sitemap.xml",
-      "destination": "https://radiadores-impvest-backapp.vercel.app/api/seo/sitemap.xml?origin=https://www.impvestradiadores.com"
+      "destination": "https://radiadores-impvest-backapp.vercel.app/api/seo/sitemap.xml?origin=https://www.radiadoresimpvest.com"
     },
     {
       "source": "/((?!assets/|img/|products/|robots.txt|favicon.png).*)",
@@ -39,21 +39,10 @@
       "has": [
         {
           "type": "host",
-          "value": "impvestradiadores.com"
-        }
-      ],
-      "destination": "https://www.impvestradiadores.com/$1",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
           "value": "radiadoresimpvest.com"
         }
       ],
-      "destination": "https://www.impvestradiadores.com/$1",
+      "destination": "https://www.radiadoresimpvest.com/$1",
       "permanent": true
     },
     {
@@ -61,10 +50,21 @@
       "has": [
         {
           "type": "host",
-          "value": "www.radiadoresimpvest.com"
+          "value": "impvestradiadores.com"
         }
       ],
-      "destination": "https://www.impvestradiadores.com/$1",
+      "destination": "https://www.radiadoresimpvest.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.impvestradiadores.com"
+        }
+      ],
+      "destination": "https://www.radiadoresimpvest.com/$1",
       "permanent": true
     }
   ]
